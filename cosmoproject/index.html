@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CosmoVision - AI Sky Gazing Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong class="logo">CosmoVision</strong>
+  <nav>
+    <a href="#dashboard">Dashboard</a><a href="#planets">Planets</a>
+    <a href="#news">News</a><a href="#insights">Insights</a>
+  </nav>
+  <button id="loginBtn">Log in</button>
+</header>
+
+<main>
+<section class="hero" id="dashboard"><div class="wrap">
+  <div class="heroText"><h1>What can you see in the sky tonight?</h1>
+  <p>Allow your location and CosmoVision scores tonight's sky.</p>
+  <button id="locBtn">Check my sky</button><p id="tip" class="tip"></p></div>
+  <div class="gauge" id="gauge"><div><b id="score">--</b><small>sky score</small></div></div>
+  </div>
+  <div class="wrap grid4">
+    <div class="box"><small>Date and time</small><b id="clock">--</b></div>
+    <div class="box"><small>Location</small><b id="loc">Not set</b></div>
+    <div class="box"><small>Next sky event</small><b id="event">--</b></div>
+  </div>
+</div></section>
+
+<section id="apod" class="light"><div class="wrap">
+  <h2>NASA picture of the day</h2>
+  <div class="apodGrid"><div id="apodImg"></div><div id="apodText">Loading...</div></div>
+</div></section>
+
+<section id="planets" class="dark"><div class="wrap">
+  <h2>Planets</h2>
+  <div class="stage">
+    <div class="globeWrap" id="globeWrap"></div>
+    <div class="side">
+      <div id="planetTabs" class="tabs"></div>
+      <div id="planetInfo" class="box"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="search" class="light"><div class="wrap">
+  <h2>Smart search</h2>
+  <input id="q" placeholder='Try: "planets with rings" or "constellation visible in June"'>
+  <button id="qBtn">Search</button>
+  <div id="results"></div>
+</div></section>
+
+<section id="constellations" class="light alt"><div class="wrap">
+  <h2>Constellations</h2>
+  <div class="box">
+    <h3>Interactive star map</h3>
+    <div id="mapTabs" class="tabs"></div>
+    <canvas id="mapCv" width="800" height="440"></canvas>
+    <p id="mapInfo"></p>
+    <label><input type="checkbox" id="optLines" checked> Lines</label>
+    <label><input type="checkbox" id="optNames" checked> Names</label>
+  </div>
+  <label>Visible in month: <select id="month"></select></label>
+  <div id="conList" class="grid4"></div>
+  <div class="box">
+    <h3>Identify from a photo</h3>
+    <input type="file" id="photo" accept="image/*">
+    <canvas id="cv" width="300" height="200" hidden></canvas>
+    <p id="photoResult"></p>
+  </div>
+</div></section>
+
+<section id="observatories" class="dark"><div class="wrap">
+  <h2>Observatories</h2>
+  <div id="obsList" class="grid4"></div>
+</div></section>
+
+<section id="news" class="light"><div class="wrap">
+  <h2>Astronomy news</h2>
+  <div id="newsList"></div>
+</div></section>
+
+<section id="insights" class="dark"><div class="wrap">
+  <h2>Your insights</h2>
+  <div id="stats" class="box"></div>
+</div></section>
+</main>
+
+<button id="chatToggle" class="chat-toggle">Ask AI</button>
+<div id="chat" class="chat" hidden>
+  <div id="chatLog"></div>
+  <div class="chatRow"><input id="chatIn" placeholder="Ask about astronomy..."><button id="chatSend">Send</button></div>
+</div>
+
+<div id="loginBox" class="authPage" hidden>
+  <div class="authSide">
+    <b class="logo">CosmoVision</b>
+    <h2>Explore the sky, your way</h2>
+    <p>Log in to chat with the AI astronomer, save what you explore and pick up where you left off.</p>
+  </div>
+  <div class="authForm">
+    <button id="authCancel" class="authClose" aria-label="Close">&times;</button>
+    <h3 id="authTitle">Welcome back</h3>
+    <p id="authSub">Log in to continue.</p>
+    <p id="authNote" class="authNote" hidden></p>
+    <label>Name<input id="authName" autocomplete="username"></label>
+    <label>Password<input id="authPass" type="password" autocomplete="current-password"></label>
+    <label id="authPass2Row" hidden>Confirm password<input id="authPass2" type="password" autocomplete="new-password"></label>
+    <label class="showPass"><input type="checkbox" id="showPass"> Show password</label>
+    <p id="authMsg" class="authMsg"></p>
+    <button id="authGo" class="authGo">Log in</button>
+    <p class="authSwitch"><span id="authSwitchText">New here?</span> <button id="authSwitch" class="linkBtn">Create an account</button></p>
+    <p class="authHint">Demo account: demo / demo1234</p>
+  </div>
+</div>
+
+<footer>CosmoVision &middot; Aptech eProject &middot; 2026 </footer>
+<script src="three.min.js"></script>
+<script src="script.js"></script>
+<script src="api.js"></script>
+</body>
+</html>
